@@ -23,6 +23,9 @@ export default async function HomePage({ params }: Props) {
       <section className="relative overflow-hidden bg-stone-900 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/40 via-stone-900 to-stone-900" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-amber-200/90">
+            Art loves you
+          </p>
           <Badge variant="accent" className="mb-6 bg-amber-900/50 text-amber-100">
             {t("badge")}
           </Badge>
@@ -75,6 +78,9 @@ export default async function HomePage({ params }: Props) {
 
       <section className="bg-amber-50 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-amber-900/80">
+            Art loves you
+          </p>
           <h2 className="font-serif text-3xl text-stone-900 sm:text-4xl">
             {th("manifestoTitle")}
           </h2>
@@ -130,6 +136,9 @@ export default async function HomePage({ params }: Props) {
 
       <section className="bg-amber-900 py-16 text-white">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-amber-200/80">
+            Art loves you
+          </p>
           <h2 className="font-serif text-3xl">{th("ctaTitle")}</h2>
           <p className="mt-4 text-amber-100">{th("ctaSubtitle")}</p>
           <Link

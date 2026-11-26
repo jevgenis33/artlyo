@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Artlyo - Art marketplace from Latvia",
-    "description": "Discover and collect original art from creators around the world. Born in Latvia, open to all."
+    "title": "Artlyo - Art loves you",
+    "description": "Art loves you. Discover and collect original art from creators around the world. Born in Latvia, open to all."
   },
   "nav": {
     "explore": "Explore",
@@ -92,7 +92,7 @@
   },
   "artistBios": {
     "mara-kalnina": "Contemporary painter exploring light, memory, and the quiet geometry of coastal towns. Works primarily in oil and mixed media on linen.",
-    "sergejs-karpenko": "Sculptor from Daugavpils working with reclaimed wood and bronze. His pieces bridge folk craft traditions with minimalist contemporary forms.",
+    "peteris-krumins": "Sculptor based in Cēsis working with reclaimed wood and bronze. His pieces bridge folk craft traditions with minimalist contemporary forms.",
     "inese-berzina": "Digital artist and illustrator creating luminous narratives inspired by Latvian folklore and speculative futures.",
     "lars-eriksen": "Fine art photographer documenting Nordic landscapes and urban solitude. Limited edition archival prints.",
     "anna-muller": "Mixed-media artist combining textile, pigment, and found objects. Her work examines migration, identity, and belonging.",
@@ -134,23 +134,43 @@
     "successDesc": "We'll review your application and get back within 5 business days."
   },
   "about": {
-    "title": "About Artlyo",
+    "eyebrow": "Born in Latvia",
+    "title": "Art deserves a home built for artists",
+    "intro": "Artlyo is a curated marketplace connecting independent painters, sculptors, photographers, and digital creators with collectors worldwide - with clear EUR pricing, multilingual support, and a direct path from discovery to inquiry.",
     "missionTitle": "Our mission",
-    "missionDesc": "Artlyo helps independent artists and cultural creators reach a global audience. Born in Riga, Latvia, we believe every artist deserves a dedicated home - not buried in generic marketplaces.",
-    "visionTitle": "The vision",
-    "visionDesc": "We're building more than a shop. Artlyo will offer auctions, artist analytics, multi-language support, and expansion into adjacent creative verticals - all on one platform.",
+    "missionDesc": "We exist to give independent artists a dedicated stage - not a buried listing in a generic marketplace. Artlyo makes it easier for creators to present original work, reach new audiences, and build sustainable careers, while collectors discover art with trust and clarity.",
+    "founderTitle": "Meet the founder",
+    "founderName": "Sergejs Karpenko",
+    "founderRole": "Founder · Latvia",
+    "founderBio1": "Sergejs founded Artlyo from a simple conviction: talent is everywhere, but opportunity is not. Growing up in Latvia, he saw painters, sculptors, and craftspeople produce extraordinary work - then struggle to reach collectors beyond local circles, galleries, and social feeds.",
+    "founderBio2": "He set out to build a platform that treats artists as partners, not inventory. Artlyo starts where Sergejs is rooted - in Latvia's creative culture - and opens outward to the world, with languages, pricing, and tools designed for cross-border collecting.",
+    "founderBio3": "His goal is straightforward: help more artists sell original work with dignity, help more people live with art they love, and grow Artlyo into a trusted creative marketplace from the Baltics to a global audience.",
+    "goalsTitle": "What we're building toward",
+    "goalsIntro": "These goals guide every product decision as Artlyo moves from MVP to a full marketplace.",
+    "goal1": "Give every founding artist a polished profile, fair discovery, and a clear inquiry-to-sale path.",
+    "goal2": "Make collecting feel open and trustworthy - transparent EUR pricing, multilingual browsing, and human connection between buyer and creator.",
+    "goal3": "Launch secure checkout, seller tools, and live auctions so careers on Artlyo can scale.",
+    "goal4": "Expand carefully into new creative verticals without losing curation, craft, or the artist-first ethos.",
+    "valuesTitle": "What we stand for",
+    "value1Title": "Artist-first",
+    "value1Desc": "Creators deserve visibility, fair process, and a platform that amplifies their voice instead of burying it.",
+    "value2Title": "Open collecting",
+    "value2Desc": "Great art should be discoverable beyond insider networks - with clarity for first-time buyers and seasoned collectors alike.",
+    "value3Title": "Rooted, global",
+    "value3Desc": "We start in Latvia and speak many languages, so local talent can travel and international collectors can find it.",
     "latviaTitle": "Rooted in Latvia",
-    "latviaDesc": "Latvia has a rich tradition of visual art, design, and craft. Artlyo starts here, with EUR pricing and support in English, Latvian, Russian, German, Norwegian, Spanish, and Chinese.",
+    "latviaDesc": "Latvia has a deep tradition of visual art, design, and craft. Artlyo begins here - with EUR pricing and support in English, Latvian, Russian, German, Norwegian, Spanish, and Chinese - then grows with artists and collectors everywhere.",
     "roadmapTitle": "Roadmap",
     "roadmap1": "MVP launch - browse, profiles, purchase inquiries",
-    "roadmap2": "Stripe checkout & seller dashboard",
+    "roadmap2": "Stripe checkout and seller dashboard",
     "roadmap3": "Live auctions with auto-bid",
-    "roadmap4": "Mobile app & new verticals",
+    "roadmap4": "Mobile app and new creative verticals",
     "contactTitle": "Get in touch",
-    "contactDesc": "Partnerships, press, or investor inquiries: hello@artlyo.com"
+    "contactDesc": "Partnerships, press, or investor inquiries:"
   },
   "manifesto": {
     "title": "Our Manifesto",
+    "lead": "A belief that creativity is how we love the world back - and that every person carries a masterpiece within.",
     "p1": "The greatest artist is our Creator, and the human body and soul are among the most beautiful works of art in the physical world.",
     "p2": "Every person is born with unique gifts, creativity, and the potential to bring something extraordinary into existence. Yet too often, society, expectations, and limiting beliefs teach us to suppress our true nature instead of expressing it.",
     "p3": "We believe that art is not limited to paintings, sculptures, music, or literature. Life itself is a work of art. The way we think, create, love, grow, and express ourselves shapes the world around us.",
@@ -162,7 +182,7 @@
     "sellCta": "Join as an artist"
   },
   "footer": {
-    "tagline": "Art marketplace born in Latvia.",
+    "tagline": "Art loves you. An art marketplace born in Latvia, open to the world.",
     "explore": "Explore",
     "artists": "Artists",
     "sell": "Sell",

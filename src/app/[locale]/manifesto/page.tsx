@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/Logo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -12,14 +13,17 @@ export default async function ManifestoPage({ params }: Props) {
 
   return (
     <div>
-      <section className="bg-stone-900 px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-medium uppercase tracking-widest text-amber-200/80">
-            Artlyo
-          </p>
-          <h1 className="mt-4 font-serif text-4xl tracking-tight sm:text-5xl">
+      <section className="relative overflow-hidden bg-stone-950 px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/30 via-stone-950 to-stone-950" />
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+          <Logo size="hero" variant="light" />
+          <div className="mt-10 h-px w-16 bg-gradient-to-r from-transparent via-amber-500/60 to-transparent" />
+          <h1 className="mt-10 font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
             {t("title")}
           </h1>
+          <p className="mt-6 max-w-xl text-base text-stone-300 sm:text-lg">
+            {t("lead")}
+          </p>
         </div>
       </section>
 
@@ -38,6 +42,9 @@ export default async function ManifestoPage({ params }: Props) {
         <blockquote className="mt-16 border-l-4 border-amber-800 pl-6">
           <p className="font-serif text-2xl leading-snug text-stone-900 sm:text-3xl">
             {t("tagline")}
+          </p>
+          <p className="mt-4 text-sm font-medium uppercase tracking-[0.3em] text-amber-900">
+            Art loves you
           </p>
         </blockquote>
 

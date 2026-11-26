@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/Logo";
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -11,10 +12,16 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="font-serif text-2xl text-stone-900">
-              Artlyo
+            <Link
+              href="/"
+              className="inline-block transition-opacity hover:opacity-80"
+              aria-label="Artlyo"
+            >
+              <Logo size="lg" />
             </Link>
-            <p className="mt-3 max-w-sm text-sm text-stone-600">{t("tagline")}</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-stone-600">
+              {t("tagline")}
+            </p>
             <p className="mt-4 text-xs text-stone-400">{t("mvpNote")}</p>
           </div>
           <div>

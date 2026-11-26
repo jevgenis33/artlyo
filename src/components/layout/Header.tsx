@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Logo } from "@/components/brand/Logo";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -21,9 +22,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="font-serif text-2xl tracking-tight text-stone-900">
-          Artlyo
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="transition-opacity hover:opacity-80" aria-label="Artlyo">
+          <Logo size="md" mark="mark" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
