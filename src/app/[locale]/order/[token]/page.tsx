@@ -58,9 +58,9 @@ export default async function OrderPage({ params }: Props) {
 
   const step = {
     paid: t("statusPaid", { artist: order.artist_name }),
-    shipped: t("statusShipped", {
-      date: order.release_at ? formatDay(order.release_at, locale) : "",
-    }),
+    shipped: order.delivered_at
+      ? t("statusDelivered", { date: order.release_at ? formatDay(order.release_at, locale) : "" })
+      : t("statusShipped"),
     releasing: t("statusCompleted"),
     completed: t("statusCompleted"),
     refunding: t("statusRefunding"),

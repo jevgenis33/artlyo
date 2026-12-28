@@ -7,7 +7,9 @@ import { routing } from "@/i18n/routing";
 import { getArtistSession } from "@/lib/auth/artist";
 import {
   clearIssue,
+  getOrderById,
   getOrderByToken,
+  markDelivered,
   openIssue,
   refundOrder,
   releaseOrder,
@@ -75,7 +77,7 @@ export async function buyArtwork(
 export async function confirmDelivery(token: string) {
   return run(async () => {
     const order = await getOrderByToken(String(token));
-    return order && canConfirmDelivery(order) && releaseOrder(order.id);
+    return order && canConfirmDelivery(order) && markDelivered(order.id);
   });
 }
 
@@ -113,7 +115,7 @@ export async function markShipped(orderId: string, carrier: string, tracking: st
 // Admins
 // ---------------------------------------------------------------------------
 
-export type AdminOrderAction = "refund" | "pay" | "clear";
+export type AdminOrderAction = "refund" | "pay" | "clear" | "delivered";
 
 export async function manageOrder(orderId: string, action: AdminOrderAction) {
   return run(async () => {
@@ -124,6 +126,10 @@ export async function manageOrder(orderId: string, action: AdminOrderAction) {
         return refundOrder(orderId);
       case "pay":
         return releaseOrder(orderId, { ignoreIssue: true });
+      case "delivered": {
+        const order = await getOrderById(orderId);
+        return order && order.status === "shipped" && !order.delivered_at && markDelivered(orderId);
+      }
       case "clear":
         return clearIssue(orderId);
       default:

@@ -52,7 +52,7 @@ const en: EmailTexts = {
     },
     shipped: {
       subject: "On its way: {title}",
-      body: "{artist} has shipped your artwork. When it arrives safely, please confirm this on your order page. If something is wrong, report it there within {days} days of shipping. After that, the artist is paid automatically.",
+      body: "{artist} has shipped your artwork. When it arrives, please confirm this on your order page. If it has not arrived or something is wrong, report it there. The artist is paid {days} days after you confirm delivery, unless you report a problem.",
     },
     problem: {
       subject: "We received your report: {title}",
@@ -70,7 +70,7 @@ const en: EmailTexts = {
   artist: {
     sold: {
       subject: "You sold {title}!",
-      body: "Congratulations! The buyer has paid. Please pack the artwork carefully and ship it within {shipDays} days, then mark it as shipped on your sales page.\n\nYou are paid when the buyer confirms delivery, or automatically {days} days after shipping.",
+      body: "Congratulations! The buyer has paid. Please pack the artwork carefully and ship it within {shipDays} days, then mark it as shipped on your sales page.\n\nYou are paid {days} days after the buyer confirms delivery, unless the buyer reports a problem.",
     },
     paid: {
       subject: "Your money is on its way: {title}",
@@ -107,7 +107,7 @@ const lv: EmailTexts = {
     },
     shipped: {
       subject: "Ceļā pie jums: {title}",
-      body: "Mākslinieks ({artist}) ir nosūtījis jūsu darbu. Kad tas saņemts nebojāts, lūdzu, apstipriniet to pasūtījuma lapā. Ja kaut kas nav kārtībā, ziņojiet tur {days} dienu laikā pēc nosūtīšanas. Pēc tam mākslinieks saņem samaksu automātiski.",
+      body: "Mākslinieks ({artist}) ir nosūtījis jūsu darbu. Kad tas ir saņemts, lūdzu, apstipriniet to pasūtījuma lapā. Ja darbs nav pienācis vai kaut kas nav kārtībā, ziņojiet tur. Mākslinieks saņem samaksu {days} dienas pēc tam, kad apstiprināt piegādi, ja neziņojat par problēmu.",
     },
     problem: {
       subject: "Saņēmām jūsu ziņojumu: {title}",
@@ -125,7 +125,7 @@ const lv: EmailTexts = {
   artist: {
     sold: {
       subject: "Jūs pārdevāt darbu {title}!",
-      body: "Apsveicam! Pircējs ir samaksājis. Lūdzu, rūpīgi iesaiņojiet darbu un nosūtiet to {shipDays} dienu laikā, pēc tam atzīmējiet to kā nosūtītu savā pārdevumu lapā.\n\nSamaksu saņemsiet, kad pircējs apstiprinās piegādi, vai automātiski {days} dienas pēc nosūtīšanas.",
+      body: "Apsveicam! Pircējs ir samaksājis. Lūdzu, rūpīgi iesaiņojiet darbu un nosūtiet to {shipDays} dienu laikā, pēc tam atzīmējiet to kā nosūtītu savā pārdevumu lapā.\n\nSamaksu saņemsiet {days} dienas pēc tam, kad pircējs apstiprinās piegādi, ja pircējs neziņos par problēmu.",
     },
     paid: {
       subject: "Jūsu nauda ir ceļā: {title}",
@@ -162,7 +162,7 @@ const ru: EmailTexts = {
     },
     shipped: {
       subject: "Уже в пути: {title}",
-      body: "Художник ({artist}) отправил вашу работу. Когда она придёт в целости, подтвердите это на странице заказа. Если что-то не так, сообщите там же в течение {days} дней после отправки. Затем художник получит оплату автоматически.",
+      body: "Художник ({artist}) отправил вашу работу. Когда она придёт, подтвердите это на странице заказа. Если работа не пришла или что-то не так, сообщите там же. Художник получит оплату через {days} дней после того, как вы подтвердите доставку, если вы не сообщите о проблеме.",
     },
     problem: {
       subject: "Мы получили ваше сообщение: {title}",
@@ -180,7 +180,7 @@ const ru: EmailTexts = {
   artist: {
     sold: {
       subject: "Ваша работа продана: {title}!",
-      body: "Поздравляем! Покупатель оплатил заказ. Пожалуйста, тщательно упакуйте работу и отправьте её в течение {shipDays} дней, затем отметьте отправку на странице продаж.\n\nВы получите оплату, когда покупатель подтвердит доставку, или автоматически через {days} дней после отправки.",
+      body: "Поздравляем! Покупатель оплатил заказ. Пожалуйста, тщательно упакуйте работу и отправьте её в течение {shipDays} дней, затем отметьте отправку на странице продаж.\n\nВы получите оплату через {days} дней после того, как покупатель подтвердит доставку, если покупатель не сообщит о проблеме.",
     },
     paid: {
       subject: "Ваши деньги в пути: {title}",
@@ -217,7 +217,7 @@ const de: EmailTexts = {
     },
     shipped: {
       subject: "Unterwegs: {title}",
-      body: "{artist} hat Ihr Kunstwerk versendet. Bitte bestätigen Sie auf der Bestellseite, wenn es unversehrt angekommen ist. Wenn etwas nicht stimmt, melden Sie es dort innerhalb von {days} Tagen nach dem Versand. Danach erfolgt die Auszahlung automatisch.",
+      body: "{artist} hat Ihr Kunstwerk versendet. Bitte bestätigen Sie auf der Bestellseite, wenn es angekommen ist. Wenn es nicht angekommen ist oder etwas nicht stimmt, melden Sie es dort. Die Auszahlung erfolgt {days} Tage nach Ihrer Lieferbestätigung, wenn Sie kein Problem melden.",
     },
     problem: {
       subject: "Ihre Meldung ist eingegangen: {title}",
@@ -235,7 +235,7 @@ const de: EmailTexts = {
   artist: {
     sold: {
       subject: "{title} ist verkauft!",
-      body: "Herzlichen Glückwunsch! Die Zahlung ist eingegangen. Bitte verpacken Sie das Kunstwerk sorgfältig, versenden Sie es innerhalb von {shipDays} Tagen und markieren Sie es dann auf Ihrer Verkaufsseite als versendet.\n\nSie erhalten Ihr Geld, sobald die Lieferung bestätigt ist, oder automatisch {days} Tage nach dem Versand.",
+      body: "Herzlichen Glückwunsch! Die Zahlung ist eingegangen. Bitte verpacken Sie das Kunstwerk sorgfältig, versenden Sie es innerhalb von {shipDays} Tagen und markieren Sie es dann auf Ihrer Verkaufsseite als versendet.\n\nSie erhalten Ihr Geld {days} Tage nach der Lieferbestätigung, wenn kein Problem gemeldet wird.",
     },
     paid: {
       subject: "Ihr Geld ist unterwegs: {title}",
@@ -272,7 +272,7 @@ const no: EmailTexts = {
     },
     shipped: {
       subject: "På vei: {title}",
-      body: "{artist} har sendt kunstverket ditt. Bekreft på bestillingssiden når det har kommet trygt frem. Hvis noe er galt, meld fra der innen {days} dager etter sending. Deretter får kunstneren betalt automatisk.",
+      body: "{artist} har sendt kunstverket ditt. Bekreft på bestillingssiden når det har kommet frem. Hvis det ikke har kommet frem eller noe er galt, meld fra der. Kunstneren får betalt {days} dager etter at du bekrefter leveringen, hvis du ikke melder om et problem.",
     },
     problem: {
       subject: "Vi har mottatt meldingen din: {title}",
@@ -290,7 +290,7 @@ const no: EmailTexts = {
   artist: {
     sold: {
       subject: "Du har solgt {title}!",
-      body: "Gratulerer! Kjøperen har betalt. Pakk kunstverket godt, send det innen {shipDays} dager, og marker det som sendt på salgssiden din.\n\nDu får betalt når kjøperen bekrefter leveringen, eller automatisk {days} dager etter sending.",
+      body: "Gratulerer! Kjøperen har betalt. Pakk kunstverket godt, send det innen {shipDays} dager, og marker det som sendt på salgssiden din.\n\nDu får betalt {days} dager etter at kjøperen bekrefter leveringen, hvis kjøperen ikke melder om et problem.",
     },
     paid: {
       subject: "Pengene er på vei: {title}",
@@ -327,7 +327,7 @@ const es: EmailTexts = {
     },
     shipped: {
       subject: "En camino: {title}",
-      body: "{artist} ha enviado tu obra. Cuando llegue en buen estado, confírmalo en la página del pedido. Si algo va mal, infórmanos allí en los {days} días siguientes al envío. Después, el artista cobra automáticamente.",
+      body: "{artist} ha enviado tu obra. Cuando llegue, confírmalo en la página del pedido. Si no ha llegado o algo va mal, infórmanos allí. El artista cobra {days} días después de que confirmes la entrega, si no informas de un problema.",
     },
     problem: {
       subject: "Hemos recibido tu aviso: {title}",
@@ -345,7 +345,7 @@ const es: EmailTexts = {
   artist: {
     sold: {
       subject: "¡Has vendido {title}!",
-      body: "¡Enhorabuena! El comprador ha pagado. Embala bien la obra, envíala en un plazo de {shipDays} días y márcala como enviada en tu página de ventas.\n\nCobrarás cuando el comprador confirme la entrega o automáticamente {days} días después del envío.",
+      body: "¡Enhorabuena! El comprador ha pagado. Embala bien la obra, envíala en un plazo de {shipDays} días y márcala como enviada en tu página de ventas.\n\nCobrarás {days} días después de que el comprador confirme la entrega, si el comprador no informa de un problema.",
     },
     paid: {
       subject: "Tu dinero está en camino: {title}",
@@ -380,7 +380,7 @@ const zh: EmailTexts = {
     },
     shipped: {
       subject: "已寄出：{title}",
-      body: "{artist} 已寄出您的作品。作品完好送达后，请在订单页面确认。如有问题，请在寄出后 {days} 天内在该页面报告。之后款项将自动支付给艺术家。",
+      body: "{artist} 已寄出您的作品。作品送达后，请在订单页面确认。如果作品未送达或出现问题，请在该页面报告。如未报告问题，艺术家将在您确认收货 {days} 天后收到款项。",
     },
     problem: {
       subject: "我们已收到您的报告：{title}",
@@ -398,7 +398,7 @@ const zh: EmailTexts = {
   artist: {
     sold: {
       subject: "您的作品已售出：{title}！",
-      body: "恭喜！买家已付款。请仔细包装作品，并在 {shipDays} 天内寄出，然后在销售页面标记为已寄出。\n\n买家确认收货后您将收到款项，或在寄出 {days} 天后自动收到。",
+      body: "恭喜！买家已付款。请仔细包装作品，并在 {shipDays} 天内寄出，然后在销售页面标记为已寄出。\n\n买家确认收货 {days} 天后，如买家未报告问题，您将收到款项。",
     },
     paid: {
       subject: "您的款项正在途中：{title}",

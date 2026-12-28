@@ -259,7 +259,8 @@ export async function shipOrder(
       ...details,
       status: "shipped",
       shipped_at: new Date(now).toISOString(),
-      release_at: new Date(now + AUTO_RELEASE_DAYS * 86_400_000).toISOString(),
+      delivered_at: null,
+      release_at: null,
     },
     { withoutIssue: true },
   );
@@ -289,6 +290,23 @@ export async function clearIssue(id: string) {
   return changeOrder(id, ["paid", "shipped", "completed"], { issue: null });
 }
 
+/**
+ * Delivery starts the waiting time. The artist is paid later, so the buyer can still
+ * report a problem or withdraw during those days.
+ */
+export async function markDelivered(id: string) {
+  const now = Date.now();
+  return changeOrder(
+    id,
+    "shipped",
+    {
+      delivered_at: new Date(now).toISOString(),
+      release_at: new Date(now + AUTO_RELEASE_DAYS * 86_400_000).toISOString(),
+    },
+    { withoutIssue: true },
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Paying the artist
 // ---------------------------------------------------------------------------
@@ -298,6 +316,9 @@ export async function clearIssue(id: string) {
  * the daily job can all ask for this, but only one of them gets to send the money.
  */
 export async function releaseOrder(id: string, options: { ignoreIssue?: boolean } = {}) {
+  const order = await getOrderById(id);
+  // Payment waits until delivery is confirmed, even if an admin asks to pay now.
+  if (!order?.delivered_at) return null;
   const claimed = await changeOrder(
     id,
     "shipped",
@@ -366,7 +387,7 @@ export async function releaseDueOrders() {
 
   const [due, stuck] = await Promise.all([
     db.from("orders").select("*").eq("livemode", isLiveMode).eq("status", "shipped")
-      .is("issue", null).lte("release_at", now.toISOString()).limit(100),
+      .is("issue", null).not("delivered_at", "is", null).lte("release_at", now.toISOString()).limit(100),
     db.from("orders").select("*").eq("livemode", isLiveMode).eq("status", "releasing")
       .lte("updated_at", stuckBefore).limit(100),
   ]);

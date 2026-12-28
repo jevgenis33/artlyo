@@ -71,7 +71,10 @@ export default async function SalesPage({ params }: Props) {
             {onHold && (
               <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{t("onHold")}</p>
             )}
-            {order.status === "shipped" && !onHold && order.release_at && (
+            {order.status === "shipped" && !onHold && !order.delivered_at && (
+              <p className="mt-4 text-sm text-stone-600">{t("waitingDelivery")}</p>
+            )}
+            {order.status === "shipped" && !onHold && order.delivered_at && order.release_at && (
               <p className="mt-4 text-sm text-stone-600">
                 {t("waiting", { date: formatDay(order.release_at, locale) })}
               </p>

@@ -40,10 +40,10 @@ Without Supabase, inquiry and seller forms still work - submissions are logged s
 
 ### Payments (Stripe Connect)
 
-Buyers pay Artlyo. The artist's share is sent when the buyer confirms delivery, or 14 days after shipping.
+Buyers pay Artlyo. The artist's share is sent 14 days after delivery is confirmed, unless the buyer reports a problem.
 Commission, waiting times and countries are in `src/lib/payments/config.ts`.
 
-1. Run `supabase/payments.sql` in the SQL Editor, before deploying the code
+1. Run `supabase/payments.sql` in the SQL Editor, before deploying the code. If that file was already run, also run `supabase/payments-delivery.sql`.
 2. Turn on Connect in Stripe and add `STRIPE_SECRET_KEY` to `.env.local`
 3. Install the [Stripe CLI](https://docs.stripe.com/stripe-cli), run `stripe login`, then keep this running while you test:
    `stripe listen --latest --all-snapshot --all-thin --forward-to localhost:3000/api/stripe/webhook`

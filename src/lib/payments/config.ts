@@ -4,7 +4,7 @@
 /** Artlyo's share of the artwork price. Shipping goes to the artist in full. */
 export const COMMISSION_PERCENT = 10;
 
-/** The artist is paid this many days after shipping, unless the buyer confirms or complains first. */
+/** The artist is paid this many days after delivery is confirmed, unless the buyer reports a problem. */
 export const AUTO_RELEASE_DAYS = 14;
 
 /** The artist should ship within this many days. Later orders are highlighted for the admin. */

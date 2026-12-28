@@ -10,17 +10,20 @@ export function AdminOrderButtons({
   orderId,
   status,
   issue,
+  delivered,
 }: {
   orderId: string;
   status: OrderStatus;
   issue: OrderIssue | null;
+  delivered: boolean;
 }) {
   const t = useTranslations("sales");
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
 
   const actions: AdminOrderAction[] = [];
-  if (status === "shipped") actions.push("pay");
+  if (status === "shipped" && !delivered && !issue) actions.push("delivered");
+  if (status === "shipped" && delivered) actions.push("pay");
   // A bank dispute is decided in Stripe, not here.
   if (issue && issue !== "dispute" && status !== "refunding") actions.push("clear");
   if (["paid", "shipped", "completed", "refunding"].includes(status) && issue !== "dispute") {

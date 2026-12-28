@@ -60,6 +60,7 @@ export interface OrderRow {
   expires_at: string;
   paid_at: string | null;
   shipped_at: string | null;
+  delivered_at: string | null;
   release_at: string | null;
   completed_at: string | null;
   refunded_at: string | null;

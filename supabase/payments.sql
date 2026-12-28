@@ -99,6 +99,7 @@ create table if not exists public.orders (
   expires_at timestamptz not null default now() + interval '35 minutes',
   paid_at timestamptz,
   shipped_at timestamptz,
+  delivered_at timestamptz,
   release_at timestamptz,
   completed_at timestamptz,
   refunded_at timestamptz,

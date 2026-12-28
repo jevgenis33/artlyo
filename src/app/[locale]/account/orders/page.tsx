@@ -48,6 +48,9 @@ export default async function OrdersPage({ params }: Props) {
                 <h2 className="font-serif text-xl text-stone-900">{order.artwork_title}</h2>
                 <Badge>{t(`status_${order.status}`)}</Badge>
                 {isLate && <Badge variant="accent">{t("late")}</Badge>}
+                {order.status === "shipped" && order.delivered_at && (
+                  <Badge variant="accent">{t("status_delivered")}</Badge>
+                )}
                 {!order.livemode && <Badge variant="outline">Test</Badge>}
               </div>
               <p className="mt-1 break-words text-sm text-stone-500">
@@ -72,7 +75,12 @@ export default async function OrdersPage({ params }: Props) {
                   )}
                 </div>
               )}
-              <AdminOrderButtons orderId={order.id} status={order.status} issue={order.issue} />
+              <AdminOrderButtons
+                orderId={order.id}
+                status={order.status}
+                issue={order.issue}
+                delivered={order.delivered_at !== null}
+              />
             </li>
           );
         })}
