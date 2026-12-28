@@ -1,3 +1,4 @@
+import type { SellerType } from "@/lib/payments/types";
 import type { ArtCategory, Artwork } from "@/lib/types";
 
 export type ArtistStatus = "pending" | "approved" | "rejected";
@@ -14,6 +15,11 @@ export interface ProfileRow {
   avatar_path: string | null;
   banner_path: string | null;
   status: ArtistStatus;
+  seller_type: SellerType | null;
+  business_name: string;
+  business_reg_no: string;
+  business_address: string;
+  business_email: string;
   created_at: string;
 }
 
@@ -24,6 +30,8 @@ export interface ArtworkRow {
   title: string;
   description: string;
   price: number;
+  /** Whole euros. Null: can't be bought online. */
+  shipping_price: number | null;
   category: ArtCategory;
   medium: string;
   dimensions: string;
@@ -43,6 +51,9 @@ export interface InquiryRow {
   created_at: string;
 }
 
-export type ReviewArtistRow = Omit<ProfileRow, "avatar_path" | "banner_path"> & {
+export type ReviewArtistRow = Pick<
+  ProfileRow,
+  "id" | "slug" | "name" | "location" | "country" | "bio" | "website" | "instagram" | "status" | "created_at"
+> & {
   email: string;
 };

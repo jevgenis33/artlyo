@@ -1,3 +1,4 @@
+import { paymentsEnabled } from "@/lib/payments/stripe";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
@@ -111,8 +112,8 @@ export default async function HomePage({ params }: Props) {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {[
               { icon: Compass, title: th("step1Title"), desc: th("step1Desc") },
-              { icon: MessageCircle, title: th("step2Title"), desc: th("step2Desc") },
-              { icon: Package, title: th("step3Title"), desc: th("step3Desc") },
+              { icon: MessageCircle, title: th("step2Title"), desc: th(paymentsEnabled ? "step2BuyDesc" : "step2Desc") },
+              { icon: Package, title: th("step3Title"), desc: th(paymentsEnabled ? "step3BuyDesc" : "step3Desc") },
             ].map((step) => (
               <div
                 key={step.title}

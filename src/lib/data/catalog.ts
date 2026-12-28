@@ -38,6 +38,14 @@ export function toArtist(row: ProfileRow): Artist {
     bannerUrl: row.banner_path && mediaUrl(row.banner_path),
     website: row.website || undefined,
     instagram: row.instagram || undefined,
+    seller: row.seller_type
+      ? {
+          type: row.seller_type,
+          details: [row.business_name, row.business_reg_no, row.business_address, row.business_email]
+            .filter(Boolean)
+            .join(", "),
+        }
+      : undefined,
     verified: row.status === "approved",
     featured: false,
   };
@@ -52,6 +60,7 @@ export function toArtwork(row: ArtworkRow, artistName: string): Artwork {
     title: row.title,
     description: row.description,
     price: row.price,
+    shippingPrice: row.shipping_price ?? undefined,
     category: row.category,
     medium: row.medium,
     dimensions: row.dimensions,

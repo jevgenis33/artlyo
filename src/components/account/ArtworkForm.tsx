@@ -136,6 +136,19 @@ export function ArtworkForm({ userId, artwork }: { userId: string; artwork?: Art
               className={invalidField}
             />
           </FormField>
+          <FormField htmlFor="shipping_price" label={t("shippingPrice")} hint={t("shippingPriceHint")}>
+            <Input
+              id="shipping_price"
+              name="shipping_price"
+              type="number"
+              min={0}
+              max={10000}
+              step={1}
+              defaultValue={artwork?.shipping_price ?? undefined}
+              aria-invalid={isInvalid("shipping_price")}
+              className={invalidField}
+            />
+          </FormField>
           <FormField htmlFor="status" label={tArtwork("status")}>
             <select
               id="status"

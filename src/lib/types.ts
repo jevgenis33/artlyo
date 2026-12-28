@@ -1,3 +1,5 @@
+import type { SellerType } from "@/lib/payments/types";
+
 export const artCategories = [
   "painting",
   "sculpture",
@@ -21,6 +23,8 @@ export interface Artist {
   bannerUrl: string | null;
   website?: string;
   instagram?: string;
+  /** Set once a registered artist has declared how they sell. Buyers must be told. */
+  seller?: { type: SellerType; details: string };
   verified: boolean;
   featured: boolean;
 }
@@ -34,6 +38,8 @@ export interface Artwork {
   title: string;
   description: string;
   price: number;
+  /** Whole euros. Missing: can't be bought online. */
+  shippingPrice?: number;
   category: ArtCategory;
   medium: string;
   dimensions: string;

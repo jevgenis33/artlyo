@@ -121,6 +121,8 @@ export async function saveArtwork(_previous: FormState, formData: FormData): Pro
     title: text(formData, "title"),
     description: text(formData, "description"),
     price: Number(text(formData, "price")),
+    // Empty is not the same as 0: without a shipping price the artwork can't be bought online.
+    shipping_price: text(formData, "shipping_price") === "" ? null : Number(text(formData, "shipping_price")),
     category: text(formData, "category"),
     medium: text(formData, "medium"),
     dimensions: text(formData, "dimensions"),
@@ -141,6 +143,10 @@ export async function saveArtwork(_previous: FormState, formData: FormData): Pro
   }
   if (!Number.isInteger(values.price) || values.price < 1 || values.price > 10_000_000) {
     fields.push("price");
+  }
+  const shipping = values.shipping_price;
+  if (shipping !== null && (!Number.isInteger(shipping) || shipping < 0 || shipping > 10_000)) {
+    fields.push("shipping_price");
   }
   if (values.description.length > 3000) fields.push("description");
   if (!artworkStatuses.some((status) => status === values.status)) fields.push("status");

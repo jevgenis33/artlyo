@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { paymentsEnabled } from "@/lib/payments/stripe";
 import { playfair, inter } from "../layout";
 import type { Metadata } from "next";
 
@@ -52,7 +53,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Footer showTerms={paymentsEnabled} />
         </NextIntlClientProvider>
       </body>
     </html>

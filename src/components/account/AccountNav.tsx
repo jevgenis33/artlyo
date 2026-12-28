@@ -4,7 +4,13 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export function AccountNav({ isAdmin }: { isAdmin: boolean }) {
+export function AccountNav({
+  isAdmin,
+  payments,
+}: {
+  isAdmin: boolean;
+  payments: boolean;
+}) {
   const t = useTranslations("account");
   const pathname = usePathname();
 
@@ -12,6 +18,13 @@ export function AccountNav({ isAdmin }: { isAdmin: boolean }) {
     { href: "/account", label: t("works") },
     { href: "/account/profile", label: t("profile") },
     { href: "/account/inquiries", label: t("inquiries") },
+    ...(payments
+      ? [
+          { href: "/account/sales", label: t("sales") },
+          { href: "/account/payouts", label: t("payouts") },
+        ]
+      : []),
+    ...(isAdmin && payments ? [{ href: "/account/orders", label: t("orders") }] : []),
     ...(isAdmin ? [{ href: "/account/review", label: t("review") }] : []),
   ];
 

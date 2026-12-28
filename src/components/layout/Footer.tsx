@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { COMPANY } from "@/lib/company";
 
-export function Footer() {
+export function Footer({ showTerms }: { showTerms: boolean }) {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
 
@@ -59,6 +59,13 @@ export function Footer() {
                   {t("privacy")}
                 </Link>
               </li>
+              {showTerms && (
+                <li>
+                  <Link href="/terms" className="hover:text-stone-900">
+                    {t("terms")}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
           <div>

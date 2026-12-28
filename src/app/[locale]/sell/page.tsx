@@ -1,3 +1,4 @@
+import { paymentsEnabled } from "@/lib/payments/stripe";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SellerApplicationForm } from "@/components/sell/SellerApplicationForm";
@@ -14,7 +15,7 @@ export default async function SellPage({ params }: Props) {
     { icon: Palette, title: t("benefit1Title"), desc: t("benefit1Desc") },
     { icon: Globe, title: t("benefit2Title"), desc: t("benefit2Desc") },
     { icon: Upload, title: t("benefit3Title"), desc: t("benefit3Desc") },
-    { icon: TrendingUp, title: t("benefit4Title"), desc: t("benefit4Desc") },
+    { icon: TrendingUp, title: t("benefit4Title"), desc: t(paymentsEnabled ? "benefit4PayDesc" : "benefit4Desc") },
   ];
 
   return (

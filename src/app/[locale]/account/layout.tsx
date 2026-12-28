@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Clock, ExternalLink, Info } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireArtist } from "@/lib/auth/artist";
+import { paymentsEnabled } from "@/lib/payments/stripe";
 import { mediaUrl } from "@/lib/supabase/config";
 import { ArtistAvatar } from "@/components/artist/ArtistAvatar";
 import { AccountNav } from "@/components/account/AccountNav";
@@ -68,7 +69,7 @@ export default async function AccountLayout({ children, params }: Props) {
       )}
 
       <div className="mt-8">
-        <AccountNav isAdmin={isAdmin} />
+        <AccountNav isAdmin={isAdmin} payments={paymentsEnabled} />
       </div>
       <div className="mt-8">{children}</div>
     </div>

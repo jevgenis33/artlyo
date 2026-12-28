@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { artworks } from "@/lib/data/artworks";
 import { findArtworkPage } from "@/lib/data/catalog";
+import { isBuyable } from "@/lib/payments/sellers";
+import { BuyBox } from "@/components/artwork/BuyBox";
 import { InquiryForm } from "@/components/artwork/InquiryForm";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
 import { Badge } from "@/components/ui/Badge";
@@ -102,6 +104,8 @@ export default async function ArtworkPage({ params }: Props) {
               </dd>
             </div>
           </dl>
+
+          {(await isBuyable(artwork, artist)) && <BuyBox artwork={artwork} artist={artist} locale={locale} />}
 
           {artwork.status === "available" && (
             <div className="mt-10 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
