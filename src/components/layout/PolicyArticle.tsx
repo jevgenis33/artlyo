@@ -3,13 +3,14 @@ import type { PrivacyPolicy } from "@/content/privacy/types";
 
 const LINKS: Record<string, string> = {
   [COMPANY.email]: `mailto:${COMPANY.email}`,
+  [COMPANY.phone]: COMPANY.phoneHref,
   "www.dvi.gov.lv": "https://www.dvi.gov.lv",
   "www.ptac.gov.lv": "https://www.ptac.gov.lv",
   "Google API Services User Data Policy":
     "https://developers.google.com/terms/api-services-user-data-policy",
 };
 const LINK_PATTERN = new RegExp(
-  `(${Object.keys(LINKS).map((text) => text.replaceAll(".", "\\.")).join("|")})`,
+  `(${Object.keys(LINKS).map((text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
 );
 
 function RichText({ children }: { children: string }) {

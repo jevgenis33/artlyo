@@ -5,9 +5,9 @@ import { AUTO_RELEASE_DAYS, COMMISSION_PERCENT, SHIP_WITHIN_DAYS } from "@/lib/p
 import type { PrivacyPolicy } from "./privacy/types";
 
 /** Change this date whenever the terms change. */
-export const TERMS_UPDATED = new Date("2026-12-28T12:00:00Z");
+export const TERMS_UPDATED = new Date("2026-12-28T14:30:00Z");
 
-const { name, regNo, address, email } = COMPANY;
+const { name, regNo, address, email, phone } = COMPANY;
 const days = AUTO_RELEASE_DAYS;
 const ship = SHIP_WITHIN_DAYS;
 const percent = COMMISSION_PERCENT;
@@ -19,7 +19,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "These terms apply when an artwork is bought online on Artlyo with the Buy now button.",
     sections: [
       { title: "Who is who", items: [
-        ["Artlyo", `${name}, reg. no. ${regNo}, ${address}, ${email}. We run the marketplace, collect the payment, hold it, and pass the artist's share on. Write to us about an order. The artist ships the artwork and is the seller.`],
+        ["Artlyo", `${name}, reg. no. ${regNo}, ${address}, ${email}, ${phone}. We run the marketplace, collect the payment, hold it, and pass the artist's share on. Write to us about an order. The artist ships the artwork and is the seller.`],
         ["Seller", "The artist named on the artwork page. The purchase contract is between the buyer and this artist, not Artlyo. Before you pay, the page shows whether the artist sells as a private person or as a business. A business seller's name, address and contact details are shown there too."],
         ["Buyer", "The person who pays for the artwork."],
       ] },
@@ -52,7 +52,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Refunds", "If a buyer is refunded after you were paid, we take back the amount already sent to you. If that is not possible, you must return it."],
         ["Taxes", "You are responsible for your own taxes. Artlyo may also have to collect seller details and report sales to the tax authority."],
       ] },
-      { title: "Complaints and law", intro: `Write to ${email} first. If you are a consumer and we can't agree, you can contact the Consumer Rights Protection Centre of Latvia (www.ptac.gov.lv) or the competent consumer body in your country.`, outro: ["Latvian law applies. This does not remove the mandatory consumer protection of the country where you live."] },
+      { title: "Complaints and law", intro: `Write to ${email} or call ${phone} first. If you are a consumer and we can't agree, you can contact the Consumer Rights Protection Centre of Latvia (www.ptac.gov.lv) or the competent consumer body in your country.`, outro: ["Latvian law applies. This does not remove the mandatory consumer protection of the country where you live."] },
     ],
   },
   lv: {
@@ -61,7 +61,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "Šie noteikumi attiecas uz mākslas darbiem, kas Artlyo nopirkti tiešsaistē ar pogu “Pirkt tagad”.",
     sections: [
       { title: "Darījuma puses", items: [
-        ["Artlyo", `${name}, reģ. nr. ${regNo}, ${address}, ${email}. Mēs uzturam platformu, saņemam maksājumu, to turam un nododam mākslinieka daļu. Par pasūtījumu rakstiet mums. Darbu nosūta mākslinieks, un viņš ir pārdevējs.`],
+        ["Artlyo", `${name}, reģ. nr. ${regNo}, ${address}, ${email}, ${phone}. Mēs uzturam platformu, saņemam maksājumu, to turam un nododam mākslinieka daļu. Par pasūtījumu rakstiet mums. Darbu nosūta mākslinieks, un viņš ir pārdevējs.`],
         ["Pārdevējs", "Mākslinieks, kas norādīts darba lapā. Pirkuma līgums ir starp pircēju un šo mākslinieku, nevis Artlyo. Pirms maksājuma lapā redzams, vai mākslinieks pārdod kā privātpersona vai kā uzņēmums. Uzņēmuma nosaukums, adrese un kontaktinformācija arī ir redzama."],
         ["Pircējs", "Persona, kas samaksā par darbu."],
       ] },
@@ -94,7 +94,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Atmaksas", "Ja pircējs saņem atmaksu pēc tam, kad jums jau samaksāts, mēs atgūstam jums jau nosūtīto summu. Ja tas nav iespējams, jums tā jāatdod."],
         ["Nodokļi", "Par saviem nodokļiem atbildat jūs. Artlyo var būt arī jāievāc pārdevēja dati un jāziņo par pārdevumiem nodokļu administrācijai."],
       ] },
-      { title: "Sūdzības un likums", intro: `Vispirms rakstiet uz ${email}. Ja esat patērētājs un nevaram vienoties, varat vērsties Patērētāju tiesību aizsardzības centrā (www.ptac.gov.lv) vai savas valsts kompetentajā patērētāju iestādē.`, outro: ["Piemērojami Latvijas tiesību akti. Tas neatņem jūsu dzīvesvietas valsts obligāto patērētāju aizsardzību."] },
+      { title: "Sūdzības un likums", intro: `Vispirms rakstiet uz ${email} vai zvaniet ${phone}. Ja esat patērētājs un nevaram vienoties, varat vērsties Patērētāju tiesību aizsardzības centrā (www.ptac.gov.lv) vai savas valsts kompetentajā patērētāju iestādē.`, outro: ["Piemērojami Latvijas tiesību akti. Tas neatņem jūsu dzīvesvietas valsts obligāto patērētāju aizsardzību."] },
     ],
   },
   ru: {
@@ -103,7 +103,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "Эти условия действуют, когда работу покупают онлайн на Artlyo с помощью кнопки «Купить».",
     sections: [
       { title: "Стороны", items: [
-        ["Artlyo", `${name}, рег. № ${regNo}, ${address}, ${email}. Мы управляем площадкой, принимаем оплату, храним её и передаём долю художника. По вопросам заказа пишите нам. Работу отправляет художник, и он является продавцом.`],
+        ["Artlyo", `${name}, рег. № ${regNo}, ${address}, ${email}, ${phone}. Мы управляем площадкой, принимаем оплату, храним её и передаём долю художника. По вопросам заказа пишите нам. Работу отправляет художник, и он является продавцом.`],
         ["Продавец", "Художник, указанный на странице работы. Договор купли-продажи заключается между покупателем и этим художником, а не с Artlyo. До оплаты на странице видно, продаёт ли художник как частное лицо или как предприниматель (компания). Название, адрес и контакты компании тоже указаны."],
         ["Покупатель", "Тот, кто оплачивает работу."],
       ] },
@@ -136,7 +136,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Возвраты", "Если покупателю вернули деньги после выплаты вам, мы забираем уже отправленную вам сумму. Если это невозможно, вы должны её вернуть."],
         ["Налоги", "За свои налоги отвечаете вы. Artlyo также может быть обязана собирать данные продавца и сообщать налоговой службе о продажах."],
       ] },
-      { title: "Жалобы и закон", intro: `Сначала напишите на ${email}. Если вы потребитель и мы не смогли договориться, обратитесь в Центр защиты прав потребителей Латвии (www.ptac.gov.lv) или в компетентный орган защиты потребителей своей страны.`, outro: ["Применяется право Латвии. Это не отменяет обязательную защиту потребителей страны, где вы живёте."] },
+      { title: "Жалобы и закон", intro: `Сначала напишите на ${email} или позвоните по номеру ${phone}. Если вы потребитель и мы не смогли договориться, обратитесь в Центр защиты прав потребителей Латвии (www.ptac.gov.lv) или в компетентный орган защиты потребителей своей страны.`, outro: ["Применяется право Латвии. Это не отменяет обязательную защиту потребителей страны, где вы живёте."] },
     ],
   },
   de: {
@@ -145,7 +145,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "Diese Bedingungen gelten, wenn ein Kunstwerk auf Artlyo online über „Jetzt kaufen“ gekauft wird.",
     sections: [
       { title: "Die Beteiligten", items: [
-        ["Artlyo", `${name}, Reg.-Nr. ${regNo}, ${address}, ${email}. Wir betreiben den Marktplatz, nehmen die Zahlung entgegen, verwahren sie und leiten den Anteil der verkaufenden Person weiter. Zu einer Bestellung schreiben Sie uns. Das Kunstwerk versendet die verkaufende Person, und sie ist die Verkäuferin oder der Verkäufer.`],
+        ["Artlyo", `${name}, Reg.-Nr. ${regNo}, ${address}, ${email}, ${phone}. Wir betreiben den Marktplatz, nehmen die Zahlung entgegen, verwahren sie und leiten den Anteil der verkaufenden Person weiter. Zu einer Bestellung schreiben Sie uns. Das Kunstwerk versendet die verkaufende Person, und sie ist die Verkäuferin oder der Verkäufer.`],
         ["Verkaufende Person", "Die auf der Seite des Kunstwerks genannte Künstlerin oder der genannte Künstler. Der Kaufvertrag besteht mit dieser Person, nicht mit Artlyo. Vor der Zahlung zeigt die Seite, ob der Verkauf privat oder als Unternehmen erfolgt. Name, Adresse und Kontakt eines Unternehmens stehen ebenfalls dort."],
         ["Käuferin oder Käufer", "Die Person, die das Kunstwerk bezahlt."],
       ] },
@@ -178,7 +178,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Erstattungen", "Wird ein Kauf nach Ihrer Auszahlung erstattet, holen wir den bereits an Sie gesendeten Betrag zurück. Ist das nicht möglich, müssen Sie ihn zurückzahlen."],
         ["Steuern", "Für Ihre Steuern sind Sie selbst verantwortlich. Artlyo kann außerdem verpflichtet sein, Angaben zu Verkäufern zu erheben und Verkäufe der Steuerbehörde zu melden."],
       ] },
-      { title: "Beschwerden und Recht", intro: `Schreiben Sie zuerst an ${email}. Wenn wir uns nicht einigen, können Sie sich als Verbraucher an das lettische Zentrum für Verbraucherschutz (www.ptac.gov.lv) oder die zuständige Verbraucherstelle Ihres Landes wenden.`, outro: ["Es gilt lettisches Recht. Das nimmt Ihnen nicht den zwingenden Verbraucherschutz des Landes, in dem Sie leben."] },
+      { title: "Beschwerden und Recht", intro: `Schreiben Sie zuerst an ${email} oder rufen Sie ${phone} an. Wenn wir uns nicht einigen, können Sie sich als Verbraucher an das lettische Zentrum für Verbraucherschutz (www.ptac.gov.lv) oder die zuständige Verbraucherstelle Ihres Landes wenden.`, outro: ["Es gilt lettisches Recht. Das nimmt Ihnen nicht den zwingenden Verbraucherschutz des Landes, in dem Sie leben."] },
     ],
   },
   no: {
@@ -187,7 +187,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "Disse vilkårene gjelder når et kunstverk kjøpes på nett hos Artlyo med knappen Kjøp nå.",
     sections: [
       { title: "Partene", items: [
-        ["Artlyo", `${name}, reg.nr. ${regNo}, ${address}, ${email}. Vi driver markedsplassen, tar imot betalingen, holder den og sender kunstnerens del videre. Skriv til oss om en bestilling. Kunstneren sender kunstverket og er selgeren.`],
+        ["Artlyo", `${name}, reg.nr. ${regNo}, ${address}, ${email}, ${phone}. Vi driver markedsplassen, tar imot betalingen, holder den og sender kunstnerens del videre. Skriv til oss om en bestilling. Kunstneren sender kunstverket og er selgeren.`],
         ["Selger", "Kunstneren som er oppgitt på siden til kunstverket. Kjøpsavtalen er mellom kjøperen og kunstneren, ikke med Artlyo. Før du betaler, viser siden om kunstneren selger som privatperson eller bedrift. Navn, adresse og kontakt for en bedrift vises også der."],
         ["Kjøper", "Personen som betaler for kunstverket."],
       ] },
@@ -220,7 +220,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Tilbakebetalinger", "Hvis en kjøper får pengene tilbake etter at du har fått betalt, tar vi tilbake beløpet som allerede er sendt til deg. Hvis det ikke er mulig, må du betale det tilbake."],
         ["Skatt", "Du har selv ansvar for skatten din. Artlyo kan også måtte hente inn opplysninger om selgere og rapportere salg til skattemyndighetene."],
       ] },
-      { title: "Klager og lov", intro: `Skriv til ${email} først. Hvis du er forbruker og vi ikke blir enige, kan du kontakte det latviske forbrukervernet (www.ptac.gov.lv) eller den kompetente forbrukermyndigheten i landet ditt.`, outro: ["Latvisk lov gjelder. Dette fjerner ikke den ufravikelige forbrukerbeskyttelsen i landet der du bor."] },
+      { title: "Klager og lov", intro: `Skriv til ${email} eller ring ${phone} først. Hvis du er forbruker og vi ikke blir enige, kan du kontakte det latviske forbrukervernet (www.ptac.gov.lv) eller den kompetente forbrukermyndigheten i landet ditt.`, outro: ["Latvisk lov gjelder. Dette fjerner ikke den ufravikelige forbrukerbeskyttelsen i landet der du bor."] },
     ],
   },
   es: {
@@ -229,7 +229,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "Estas condiciones se aplican cuando se compra una obra en línea en Artlyo con el botón Comprar ahora.",
     sections: [
       { title: "Quién es quién", items: [
-        ["Artlyo", `${name}, n.º de registro ${regNo}, ${address}, ${email}. Gestionamos el mercado, cobramos el pago, lo retenemos y transferimos la parte del artista. Escríbenos sobre un pedido. El artista envía la obra y es el vendedor.`],
+        ["Artlyo", `${name}, n.º de registro ${regNo}, ${address}, ${email}, ${phone}. Gestionamos el mercado, cobramos el pago, lo retenemos y transferimos la parte del artista. Escríbenos sobre un pedido. El artista envía la obra y es el vendedor.`],
         ["Vendedor", "El artista indicado en la página de la obra. El contrato de compraventa es entre el comprador y ese artista, no con Artlyo. Antes de pagar, la página muestra si el artista vende como particular o como empresa o profesional. El nombre, la dirección y el contacto de una empresa también aparecen ahí."],
         ["Comprador", "La persona que paga la obra."],
       ] },
@@ -262,7 +262,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["Reembolsos", "Si se reembolsa a un comprador después de que hayas cobrado, recuperamos el importe que ya se te envió. Si eso no es posible, debes devolverlo."],
         ["Impuestos", "Eres responsable de tus impuestos. Artlyo también puede tener que recoger datos del vendedor y comunicar las ventas a la autoridad fiscal."],
       ] },
-      { title: "Reclamaciones y ley aplicable", intro: `Escribe primero a ${email}. Si eres consumidor y no llegamos a un acuerdo, puedes acudir al Centro de Protección de los Derechos de los Consumidores de Letonia (www.ptac.gov.lv) o al organismo de consumo competente de tu país.`, outro: ["Se aplica la ley de Letonia. Esto no elimina la protección obligatoria de los consumidores del país donde vives."] },
+      { title: "Reclamaciones y ley aplicable", intro: `Escribe primero a ${email} o llama al ${phone}. Si eres consumidor y no llegamos a un acuerdo, puedes acudir al Centro de Protección de los Derechos de los Consumidores de Letonia (www.ptac.gov.lv) o al organismo de consumo competente de tu país.`, outro: ["Se aplica la ley de Letonia. Esto no elimina la protección obligatoria de los consumidores del país donde vives."] },
     ],
   },
   zh: {
@@ -271,7 +271,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
     intro: "本条款适用于在 Artlyo 上通过“立即购买”按钮在线购买的作品。",
     sections: [
       { title: "各方", items: [
-        ["Artlyo", `${name}，注册号 ${regNo}，${address}，${email}。我们运营平台、收取并保管款项，再把艺术家的份额转出。有关订单的问题请写信给我们。作品由艺术家寄出，艺术家是卖家。`],
+        ["Artlyo", `${name}，注册号 ${regNo}，${address}，${email}，${phone}。我们运营平台、收取并保管款项，再把艺术家的份额转出。有关订单的问题请写信给我们。作品由艺术家寄出，艺术家是卖家。`],
         ["卖家", "作品页面上注明的艺术家。购买合同由买家与该艺术家订立，而非与 Artlyo 订立。付款前，页面会显示艺术家是以个人还是企业身份销售。企业的名称、地址和联系方式也会显示。"],
         ["买家", "为作品付款的人。"],
       ] },
@@ -304,7 +304,7 @@ export const termsOfSale: Record<Locale, PrivacyPolicy> = {
         ["退款", "如果在您收款后买家获得退款，我们会收回已转给您的款项。如果无法收回，您必须退还。"],
         ["税务", "您自行负责纳税。Artlyo 也可能需要收集卖家信息并向税务机关报告销售情况。"],
       ] },
-      { title: "投诉与法律", intro: `请先写信至 ${email}。如果您是消费者且我们无法达成一致，您可以联系拉脱维亚消费者权益保护中心（www.ptac.gov.lv）或您所在国家的主管消费者机构。`, outro: ["适用拉脱维亚法律。这不会取消您居住国的强制性消费者保护。"] },
+      { title: "投诉与法律", intro: `请先写信至 ${email} 或拨打 ${phone}。如果您是消费者且我们无法达成一致，您可以联系拉脱维亚消费者权益保护中心（www.ptac.gov.lv）或您所在国家的主管消费者机构。`, outro: ["适用拉脱维亚法律。这不会取消您居住国的强制性消费者保护。"] },
     ],
   },
 };

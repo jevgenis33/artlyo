@@ -25,4 +25,4 @@ export function getPrivacyPolicy(value: string, payments: boolean): PrivacyPolic
 }
 
 /** Change this date whenever the policy text changes. */
-export const PRIVACY_UPDATED = new Date("2026-12-28T00:00:00Z");
+export const PRIVACY_UPDATED = new Date("2026-12-28T14:30:00Z");

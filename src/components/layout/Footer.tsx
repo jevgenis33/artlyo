@@ -75,6 +75,11 @@ export function Footer({ showTerms }: { showTerms: boolean }) {
                 {COMPANY.email}
               </a>
             </p>
+            <p className="mt-1 text-sm text-stone-600">
+              <a href={COMPANY.phoneHref} className="hover:text-stone-900">
+                {COMPANY.phone}
+              </a>
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-stone-500">
               {COMPANY.name}
               <br />

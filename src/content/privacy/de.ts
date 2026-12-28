@@ -15,6 +15,7 @@ const policy: PrivacyPolicy = {
         ["Registernummer", COMPANY.regNo],
         ["Eingetragene Adresse", "Inženieru iela 4-53, Daugavpils, Lettland"],
         ["E-Mail", COMPANY.email],
+        ["Telefon", COMPANY.phone],
       ],
     },
     {

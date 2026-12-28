@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { COMPANY } from "@/lib/company";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -136,10 +137,17 @@ export default async function AboutPage({ params }: Props) {
         <p className="mt-4 text-stone-600">
           {t("contactDesc")}{" "}
           <a
-            href="mailto:hello@artlyo.com"
+            href={`mailto:${COMPANY.email}`}
             className="font-medium text-amber-900 hover:underline"
           >
-            hello@artlyo.com
+            {COMPANY.email}
+          </a>
+          {" · "}
+          <a
+            href={COMPANY.phoneHref}
+            className="font-medium text-amber-900 hover:underline"
+          >
+            {COMPANY.phone}
           </a>
         </p>
       </section>

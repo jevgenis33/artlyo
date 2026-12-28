@@ -140,6 +140,10 @@ export default async function OrderPage({ params }: Props) {
           {COMPANY.email}
         </a>
         {" · "}
+        <a href={COMPANY.phoneHref} className="text-amber-900 hover:underline">
+          {COMPANY.phone}
+        </a>
+        {" · "}
         <Link href="/terms" className="text-amber-900 hover:underline">
           {t("terms")}
         </Link>

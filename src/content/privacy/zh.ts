@@ -14,6 +14,7 @@ const policy: PrivacyPolicy = {
         ["注册号", COMPANY.regNo],
         ["注册地址", "Inženieru iela 4-53, Daugavpils，拉脱维亚"],
         ["电子邮箱", COMPANY.email],
+        ["电话", COMPANY.phone],
       ],
     },
     {

@@ -15,6 +15,7 @@ const policy: PrivacyPolicy = {
         ["Регистрационный номер", COMPANY.regNo],
         ["Юридический адрес", "Inženieru iela 4-53, Даугавпилс, Латвия"],
         ["Эл. почта", COMPANY.email],
+        ["Телефон", COMPANY.phone],
       ],
     },
     {

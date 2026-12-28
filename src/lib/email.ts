@@ -34,7 +34,7 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-const footer = `${COMPANY.name} · ${COMPANY.regNo} · ${COMPANY.address} · ${COMPANY.email}`;
+const footer = `${COMPANY.name} · ${COMPANY.regNo} · ${COMPANY.address} · ${COMPANY.email} · ${COMPANY.phone}`;
 
 function toText({ paragraphs, rows = [], button }: EmailContent) {
   return [

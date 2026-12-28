@@ -15,6 +15,7 @@ const policy: PrivacyPolicy = {
         ["Registration number", COMPANY.regNo],
         ["Registered address", COMPANY.address],
         ["Email", COMPANY.email],
+        ["Phone", COMPANY.phone],
       ],
     },
     {
