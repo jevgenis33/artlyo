@@ -3,9 +3,11 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
+import { COMPANY } from "@/lib/company";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const nav = useTranslations("nav");
 
   return (
     <footer className="mt-auto border-t border-stone-200 bg-stone-50">
@@ -34,7 +36,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/auctions" className="hover:text-stone-900">
-                  Auctions
+                  {nav("auctions")}
                 </Link>
               </li>
               <li>
@@ -52,16 +54,27 @@ export function Footer() {
                   {t("manifesto")}
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy" className="hover:text-stone-900">
+                  {t("privacy")}
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-stone-900">Contact</h3>
+            <h3 className="text-sm font-semibold text-stone-900">{t("contact")}</h3>
             <p className="mt-3 text-sm text-stone-600">
-              <a href="mailto:hello@artlyo.com" className="hover:text-stone-900">
-                hello@artlyo.com
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-stone-900">
+                {COMPANY.email}
               </a>
             </p>
-            <p className="mt-2 text-sm text-stone-500">Riga, Latvia</p>
+            <p className="mt-3 text-sm leading-relaxed text-stone-500">
+              {COMPANY.name}
+              <br />
+              {t("regNo")} {COMPANY.regNo}
+              <br />
+              {COMPANY.address}
+            </p>
           </div>
         </div>
         <div className="mt-10 border-t border-stone-200 pt-6 text-center text-xs text-stone-400">

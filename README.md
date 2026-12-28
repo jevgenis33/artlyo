@@ -32,8 +32,11 @@ Without Supabase, inquiry and seller forms still work - submissions are logged s
 ### Supabase setup
 
 1. Create a free project at [supabase.com](https://supabase.com)
-2. Run `supabase/schema.sql` in the SQL Editor
-3. Add URL and `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`
+2. Run `supabase/schema.sql`, then `supabase/artist-accounts.sql` in the SQL Editor
+3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`
+4. Enable Google under Authentication → Providers, and allow `http://localhost:3000/**` and the live site's `/**` as redirect URLs
+5. After your first sign-in, make yourself an admin to approve artists:
+   `insert into admins select id from auth.users where email = 'you@example.com';`
 
 ## Deploy to artlyo.com (Vercel)
 
@@ -52,9 +55,9 @@ Without Supabase, inquiry and seller forms still work - submissions are logged s
 |---------|-------------------|
 | Browse artworks, filters, search | Live auctions (preview UI) |
 | Artist profiles | Stripe checkout |
-| Purchase inquiry form | Seller dashboard |
-| Seller application form | Real-time chat |
-| 5 languages, EUR pricing | Admin panel (use Supabase dashboard) |
+| Purchase inquiry form | Real-time chat |
+| Artist accounts, uploads and approval | Email notifications |
+| 7 languages, EUR pricing | |
 
 ## Locales
 

@@ -2,12 +2,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
 import { ArtistCard } from "@/components/artist/ArtistCard";
-import { getFeaturedArtworks } from "@/lib/data/artworks";
-import { getFeaturedArtists } from "@/lib/data/artists";
+import { listFeaturedArtists, listFeaturedArtworks } from "@/lib/data/catalog";
 import { Badge } from "@/components/ui/Badge";
 import { Compass, MessageCircle, Package } from "lucide-react";
 
 type Props = { params: Promise<{ locale: string }> };
+
+export const revalidate = 60;
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -15,8 +16,10 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("hero");
   const th = await getTranslations("home");
 
-  const featured = getFeaturedArtworks().slice(0, 8);
-  const artists = getFeaturedArtists();
+  const [featured, artists] = await Promise.all([
+    listFeaturedArtworks(8),
+    listFeaturedArtists(6),
+  ]);
 
   return (
     <>

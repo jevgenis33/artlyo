@@ -10,7 +10,8 @@
     "about": "Par mums",
     "manifesto": "Manifests",
     "signIn": "Pierakstīties",
-    "getStarted": "Sākt"
+    "getStarted": "Sākt",
+    "account": "Mana lapa"
   },
   "hero": {
     "badge": "Radīts Latvijā · Māksla pasaulei",
@@ -86,7 +87,7 @@
   },
   "artist": {
     "works": "Darbi",
-    "worksCount": "{count} darbi",
+    "worksCount": "{count, plural, zero {# darbu} one {# darbs} other {# darbi}}",
     "verified": "Verificēts mākslinieks",
     "location": "Bāzēts"
   },
@@ -131,7 +132,11 @@
     "about": "Pastāstiet par savu darbu",
     "submit": "Iesniegt pieteikumu",
     "successTitle": "Pieteikums saņemts!",
-    "successDesc": "Izskatīsim pieteikumu 5 darba dienu laikā."
+    "successDesc": "Izskatīsim pieteikumu 5 darba dienu laikā.",
+    "registerTitle": "Izveido savu mākslinieka lapu",
+    "registerDesc": "Pieraksties ar Google, pastāsti par sevi un augšupielādē savus darbus. Pilotfāzē izvietošana ir bez maksas.",
+    "registerCta": "Reģistrēties kā māksliniekam",
+    "noGoogle": "Nav Google konta? Piesakies ar šo veidlapu"
   },
   "about": {
     "eyebrow": "Radīts Latvijā",
@@ -189,10 +194,89 @@
     "about": "Par mums",
     "manifesto": "Manifests",
     "rights": "Visas tiesības aizsargātas.",
-    "mvpNote": "MVP priekšskatījums - dažas funkcijas ir demonstrācijai."
+    "mvpNote": "MVP priekšskatījums - dažas funkcijas ir demonstrācijai.",
+    "privacy": "Privātuma politika",
+    "contact": "Kontakti",
+    "regNo": "Reģ. Nr."
   },
   "common": {
     "learnMore": "Uzzināt vairāk",
-    "from": "no"
+    "from": "no",
+    "privacyNote": "Kā mēs rīkojamies ar jūsu datiem: <link>Privātuma politika</link>."
+  },
+  "auth": {
+    "title": "Mākslinieka ieeja",
+    "subtitle": "Pieraksties vai izveido mākslinieka kontu. Abām darbībām ir viena poga.",
+    "google": "Turpināt ar Google",
+    "redirecting": "Atver Google…",
+    "error": "Pierakstīties neizdevās. Lūdzu, mēģini vēlreiz.",
+    "approvalNote": "Katru jauno mākslinieku mēs pārbaudām vienu reizi. Pēc tam savus darbus publicē pats.",
+    "sideTitle": "Tava māksla ir pelnījusi savu lapu",
+    "benefit1": "Tava mākslinieka lapa ar tavu stāstu",
+    "benefit2": "Augšupielādē darbu fotogrāfijas un nosaki cenas",
+    "benefit3": "Saņem pircēju ziņas vienuviet"
+  },
+  "account": {
+    "works": "Mani darbi",
+    "profile": "Profils",
+    "inquiries": "Pieprasījumi",
+    "review": "Mākslinieku apstiprināšana",
+    "signOut": "Iziet",
+    "viewPublic": "Skatīt publisko lapu",
+    "pendingTitle": "Tava lapa gaida apstiprinājumu",
+    "pendingDesc": "Pagaidām to redzi tikai tu. Aizpildi profilu un pievieno darbus, lai mēs varētu to izskatīt.",
+    "rejectedTitle": "Tava lapa nav publiska",
+    "rejectedDesc": "Tava lapa netika apstiprināta. Tu joprojām vari papildināt profilu un darbus un pēc tam sazināties ar mums.",
+    "addWork": "Pievienot darbu",
+    "editWork": "Rediģēt darbu",
+    "noWorksTitle": "Pievieno savu pirmo darbu",
+    "noWorksDesc": "Augšupielādē fotogrāfiju, nosaki cenu un pastāsti pircējiem darba stāstu.",
+    "hidden": "Paslēpts",
+    "photo": "Fotogrāfija",
+    "photoHint": "JPG, PNG vai WebP. Lielas fotogrāfijas tiek samazinātas automātiski.",
+    "choosePhoto": "Izvēlies vai ievelc fotogrāfiju",
+    "replacePhoto": "Nomainīt fotogrāfiju",
+    "uploading": "Augšupielādē…",
+    "title": "Nosaukums",
+    "mediumPlaceholder": "Eļļa uz audekla",
+    "price": "Cena (EUR)",
+    "description": "Apraksts",
+    "visible": "Rādīt Artlyo vietnē",
+    "visibleHint": "Izslēdz, lai darbs paliktu privāts.",
+    "save": "Saglabāt",
+    "saving": "Saglabā…",
+    "saved": "Saglabāts",
+    "cancel": "Atcelt",
+    "delete": "Dzēst",
+    "deleteConfirm": "Dzēst šo darbu? To nevarēs atsaukt.",
+    "errorInvalid": "Lūdzu, pārbaudi sarkanā krāsā atzīmētos laukus.",
+    "errorPhotoMissing": "Lūdzu, pievieno darba fotogrāfiju.",
+    "errorSave": "Neizdevās. Lūdzu, mēģini vēlreiz.",
+    "errorPhotoType": "Šo fotogrāfiju nevar atvērt. Lūdzu, izmanto JPG, PNG vai WebP.",
+    "errorUpload": "Fotogrāfiju neizdevās augšupielādēt. Lūdzu, mēģini vēlreiz.",
+    "name": "Mākslinieka vārds",
+    "location": "Pilsēta",
+    "country": "Valsts",
+    "bio": "Par tevi",
+    "bioHint": "Pastāsti apmeklētājiem par savu mākslu, tehniku un iedvesmu.",
+    "website": "Tīmekļa vietne",
+    "avatar": "Tava fotogrāfija",
+    "cover": "Vāka attēls",
+    "noInquiriesTitle": "Pieprasījumu vēl nav",
+    "noInquiriesDesc": "Kad pircējs tev uzrakstīs par kādu darbu, ziņa parādīsies šeit.",
+    "reply": "Atbildēt e-pastā",
+    "reviewDesc": "Apstiprini mākslinieku vienu reizi, un viņa redzamie darbi parādīsies vietnē. Noraidot tie atkal tiek paslēpti.",
+    "approve": "Apstiprināt",
+    "reject": "Noraidīt",
+    "statusPending": "Gaida",
+    "statusApproved": "Apstiprināts",
+    "statusRejected": "Noraidīts",
+    "coverHint": "Izmantojiet platu attēlu, piemēram, savas darbnīcas vai gleznas detaļas fotogrāfiju. Kvadrātveida un augstiem attēliem tiek nogriezta augša un apakša.",
+    "removePhoto": "Noņemt attēlu"
+  },
+  "error": {
+    "title": "Radās kļūda",
+    "description": "Lapu neizdevās ielādēt. Lūdzu, pēc brīža mēģini vēlreiz.",
+    "retry": "Mēģināt vēlreiz"
   }
 }

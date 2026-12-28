@@ -2,22 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { artworks } from "@/lib/data/artworks";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
-import type { ArtCategory } from "@/lib/types";
+import { artCategories, type ArtCategory, type Artwork } from "@/lib/types";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 
-const categories: (ArtCategory | "all")[] = [
-  "all",
-  "painting",
-  "sculpture",
-  "digital",
-  "photography",
-  "mixed-media",
-];
+const categories: (ArtCategory | "all")[] = ["all", ...artCategories];
 
-export function ExploreGrid() {
+export function ExploreGrid({ artworks }: { artworks: Artwork[] }) {
   const t = useTranslations("explore");
   const tCat = useTranslations("categories");
   const [search, setSearch] = useState("");
@@ -32,7 +24,7 @@ export function ExploreGrid() {
       }
       return true;
     });
-  }, [search, category]);
+  }, [artworks, search, category]);
 
   return (
     <div>

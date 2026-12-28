@@ -4,13 +4,18 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "@/components/brand/Logo";
-import { Menu, X } from "lucide-react";
+import { useSignedIn } from "./useSignedIn";
+import { Menu, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const t = useTranslations("nav");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const signedIn = useSignedIn();
+  const account = signedIn
+    ? { href: "/account", label: t("account") }
+    : { href: "/sign-in", label: t("signIn") };
 
   const links = [
     { href: "/explore", label: t("explore") },
@@ -42,10 +47,11 @@ export function Header() {
         <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitcher />
           <Link
-            href="/sell"
-            className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+            href={account.href}
+            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
           >
-            {t("getStarted")}
+            <UserRound className="h-4 w-4" />
+            {account.label}
           </Link>
         </div>
 
@@ -80,11 +86,11 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="/sell"
+            href={account.href}
             onClick={() => setMobileOpen(false)}
             className="mt-4 rounded-full bg-stone-900 py-3 text-center text-sm font-medium text-white"
           >
-            {t("getStarted")}
+            {account.label}
           </Link>
         </nav>
       </div>

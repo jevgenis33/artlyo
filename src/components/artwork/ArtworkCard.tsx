@@ -12,7 +12,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
   const t = useTranslations("artwork");
   const tCat = useTranslations("categories");
   const locale = useLocale();
-  const artist = getArtistById(artwork.artistId);
+  const artistName = artwork.artistName ?? getArtistById(artwork.artistId)?.name;
 
   return (
     <Link
@@ -40,8 +40,8 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
         <h3 className="mt-1 font-serif text-lg text-stone-900 group-hover:text-amber-900">
           {artwork.title}
         </h3>
-        {artist && (
-          <p className="mt-1 text-sm text-stone-500">{artist.name}</p>
+        {artistName && (
+          <p className="mt-1 text-sm text-stone-500">{artistName}</p>
         )}
         <p className="mt-2 font-medium text-stone-900">
           {formatPrice(artwork.price, locale)}

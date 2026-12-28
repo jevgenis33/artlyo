@@ -1,4 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { SellerApplicationForm } from "@/components/sell/SellerApplicationForm";
 import { Palette, Globe, Upload, TrendingUp } from "lucide-react";
 
@@ -36,17 +37,26 @@ export default async function SellPage({ params }: Props) {
         ))}
       </div>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-2">
-        <div>
-          <h2 className="font-serif text-2xl text-stone-900">{t("formTitle")}</h2>
-          <p className="mt-2 text-sm text-stone-600">
-            Join the first wave of artists on Artlyo. Free listing during the pilot phase.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+      <div className="mt-16 rounded-3xl bg-gradient-to-br from-amber-900 to-stone-900 p-8 text-white sm:p-12">
+        <h2 className="font-serif text-3xl">{t("registerTitle")}</h2>
+        <p className="mt-3 max-w-2xl text-amber-100">{t("registerDesc")}</p>
+        <Link
+          href="/sign-in"
+          className="mt-8 inline-block rounded-full bg-white px-8 py-3.5 text-sm font-medium text-amber-900 transition-colors hover:bg-amber-50"
+        >
+          {t("registerCta")}
+        </Link>
+      </div>
+
+      <details className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <summary className="cursor-pointer text-sm font-medium text-stone-700">
+          {t("noGoogle")}
+        </summary>
+        <div className="mt-6 max-w-xl">
+          <h2 className="mb-5 font-serif text-2xl text-stone-900">{t("formTitle")}</h2>
           <SellerApplicationForm />
         </div>
-      </div>
+      </details>
     </div>
   );
 }

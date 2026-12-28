@@ -10,7 +10,8 @@
     "about": "Über uns",
     "manifesto": "Manifest",
     "signIn": "Anmelden",
-    "getStarted": "Loslegen"
+    "getStarted": "Loslegen",
+    "account": "Meine Seite"
   },
   "hero": {
     "badge": "Geboren in Lettland · Kunst für die Welt",
@@ -86,7 +87,7 @@
   },
   "artist": {
     "works": "Werke",
-    "worksCount": "{count} Werke",
+    "worksCount": "{count, plural, one {# Werk} other {# Werke}}",
     "verified": "Verifizierter Künstler",
     "location": "Basiert in"
   },
@@ -131,7 +132,11 @@
     "about": "Erzählen Sie von Ihrer Arbeit",
     "submit": "Bewerbung absenden",
     "successTitle": "Bewerbung erhalten!",
-    "successDesc": "Wir prüfen Ihre Bewerbung innerhalb von 5 Werktagen."
+    "successDesc": "Wir prüfen Ihre Bewerbung innerhalb von 5 Werktagen.",
+    "registerTitle": "Erstelle deine Künstlerseite",
+    "registerDesc": "Melde dich mit Google an, erzähle deine Geschichte und lade deine Werke hoch. In der Pilotphase ist das Einstellen kostenlos.",
+    "registerCta": "Als Künstler registrieren",
+    "noGoogle": "Kein Google-Konto? Bewirb dich mit diesem Formular"
   },
   "about": {
     "eyebrow": "Geboren in Lettland",
@@ -189,10 +194,89 @@
     "about": "Über uns",
     "manifesto": "Manifest",
     "rights": "Alle Rechte vorbehalten.",
-    "mvpNote": "MVP-Vorschau - einige Funktionen sind zur Demonstration simuliert."
+    "mvpNote": "MVP-Vorschau - einige Funktionen sind zur Demonstration simuliert.",
+    "privacy": "Datenschutz",
+    "contact": "Kontakt",
+    "regNo": "Reg.-Nr."
   },
   "common": {
     "learnMore": "Mehr erfahren",
-    "from": "ab"
+    "from": "ab",
+    "privacyNote": "So gehen wir mit deinen Daten um: <link>Datenschutzerklärung</link>."
+  },
+  "auth": {
+    "title": "Anmeldung für Künstler",
+    "subtitle": "Melde dich an oder erstelle dein Künstlerkonto. Beides geht über denselben Button.",
+    "google": "Weiter mit Google",
+    "redirecting": "Google wird geöffnet…",
+    "error": "Die Anmeldung hat nicht funktioniert. Bitte versuche es erneut.",
+    "approvalNote": "Wir prüfen neue Künstler einmalig. Danach veröffentlichst du deine Werke selbst.",
+    "sideTitle": "Deine Kunst verdient eine eigene Seite",
+    "benefit1": "Deine eigene Künstlerseite mit deiner Geschichte",
+    "benefit2": "Lade Fotos deiner Werke hoch und lege Preise fest",
+    "benefit3": "Erhalte Nachrichten von Käufern an einem Ort"
+  },
+  "account": {
+    "works": "Meine Werke",
+    "profile": "Profil",
+    "inquiries": "Anfragen",
+    "review": "Künstlerfreigabe",
+    "signOut": "Abmelden",
+    "viewPublic": "Öffentliche Seite ansehen",
+    "pendingTitle": "Deine Seite wartet auf Freigabe",
+    "pendingDesc": "Im Moment siehst nur du sie. Vervollständige dein Profil und füge Werke hinzu, damit wir sie prüfen können.",
+    "rejectedTitle": "Deine Seite ist nicht öffentlich",
+    "rejectedDesc": "Deine Seite wurde nicht freigegeben. Du kannst Profil und Werke weiter bearbeiten und uns dann kontaktieren.",
+    "addWork": "Werk hinzufügen",
+    "editWork": "Werk bearbeiten",
+    "noWorksTitle": "Füge dein erstes Werk hinzu",
+    "noWorksDesc": "Lade ein Foto hoch, lege einen Preis fest und erzähle Käufern die Geschichte dahinter.",
+    "hidden": "Verborgen",
+    "photo": "Foto",
+    "photoHint": "JPG, PNG oder WebP. Große Fotos werden automatisch verkleinert.",
+    "choosePhoto": "Foto auswählen oder hierher ziehen",
+    "replacePhoto": "Foto ersetzen",
+    "uploading": "Wird hochgeladen…",
+    "title": "Titel",
+    "mediumPlaceholder": "Öl auf Leinwand",
+    "price": "Preis (EUR)",
+    "description": "Beschreibung",
+    "visible": "Auf Artlyo anzeigen",
+    "visibleHint": "Ausschalten, damit das Werk privat bleibt.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "deleteConfirm": "Dieses Werk löschen? Das kann nicht rückgängig gemacht werden.",
+    "errorInvalid": "Bitte prüfe die rot markierten Felder.",
+    "errorPhotoMissing": "Bitte füge ein Foto des Werks hinzu.",
+    "errorSave": "Das hat nicht funktioniert. Bitte versuche es erneut.",
+    "errorPhotoType": "Dieses Foto kann nicht geöffnet werden. Bitte verwende JPG, PNG oder WebP.",
+    "errorUpload": "Das Foto konnte nicht hochgeladen werden. Bitte versuche es erneut.",
+    "name": "Künstlername",
+    "location": "Stadt",
+    "country": "Land",
+    "bio": "Über dich",
+    "bioHint": "Erzähle Besuchern von deiner Kunst, deiner Technik und deiner Inspiration.",
+    "website": "Website",
+    "avatar": "Dein Foto",
+    "cover": "Titelbild",
+    "noInquiriesTitle": "Noch keine Anfragen",
+    "noInquiriesDesc": "Wenn dir ein Käufer zu einem Werk schreibt, erscheint die Nachricht hier.",
+    "reply": "Per E-Mail antworten",
+    "reviewDesc": "Gib einen Künstler einmal frei, dann erscheinen seine sichtbaren Werke auf der Website. Beim Ablehnen werden sie wieder verborgen.",
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "statusPending": "Wartet",
+    "statusApproved": "Freigegeben",
+    "statusRejected": "Abgelehnt",
+    "coverHint": "Nimm ein breites Foto, zum Beispiel von deinem Atelier oder einem Bilddetail. Bei quadratischen oder hohen Bildern werden oben und unten Teile abgeschnitten.",
+    "removePhoto": "Foto entfernen"
+  },
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Die Seite konnte nicht geladen werden. Bitte versuche es gleich noch einmal.",
+    "retry": "Erneut versuchen"
   }
 }

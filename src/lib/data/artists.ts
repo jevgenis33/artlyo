@@ -1,5 +1,6 @@
 import type { Artist } from "@/lib/types";
 
+/** Demo artists. They are not real people, so none of them is marked as verified. */
 export const artists: Artist[] = [
   {
     id: "1",
@@ -12,7 +13,7 @@ export const artists: Artist[] = [
     bannerUrl:
       "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=1200&h=400&fit=crop",
     instagram: "@marakalnina",
-    verified: true,
+    verified: false,
     featured: true,
   },
   {
@@ -25,7 +26,7 @@ export const artists: Artist[] = [
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=faces",
     bannerUrl:
       "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&h=400&fit=crop",
-    verified: true,
+    verified: false,
     featured: true,
   },
   {
@@ -39,7 +40,7 @@ export const artists: Artist[] = [
     bannerUrl:
       "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=400&fit=crop",
     instagram: "@ineseberzina",
-    verified: true,
+    verified: false,
     featured: true,
   },
   {
@@ -66,7 +67,7 @@ export const artists: Artist[] = [
     bannerUrl:
       "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&h=400&fit=crop",
     instagram: "@annamueller.art",
-    verified: true,
+    verified: false,
     featured: false,
   },
   {

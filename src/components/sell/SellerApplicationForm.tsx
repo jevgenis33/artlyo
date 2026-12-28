@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Input, Label, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { PrivacyNote } from "@/components/layout/PrivacyNote";
 import { CheckCircle } from "lucide-react";
 
 export function SellerApplicationForm() {
@@ -70,6 +71,7 @@ export function SellerApplicationForm() {
       <Button type="submit" className="w-full" disabled={status === "loading"}>
         {t("submit")}
       </Button>
+      <PrivacyNote />
     </form>
   );
 }

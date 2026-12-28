@@ -1,9 +1,13 @@
-export type ArtCategory =
-  | "painting"
-  | "sculpture"
-  | "digital"
-  | "photography"
-  | "mixed-media";
+export const artCategories = [
+  "painting",
+  "sculpture",
+  "digital",
+  "photography",
+  "mixed-media",
+] as const;
+export type ArtCategory = (typeof artCategories)[number];
+
+export const artworkStatuses = ["available", "reserved", "sold"] as const;
 
 export interface Artist {
   id: string;
@@ -11,8 +15,10 @@ export interface Artist {
   name: string;
   location: string;
   country: string;
-  avatarUrl: string;
-  bannerUrl: string;
+  /** Set for registered artists. Demo artists have translated bios in the message files. */
+  bio?: string;
+  avatarUrl: string | null;
+  bannerUrl: string | null;
   website?: string;
   instagram?: string;
   verified: boolean;
@@ -23,6 +29,8 @@ export interface Artwork {
   id: string;
   slug: string;
   artistId: string;
+  /** Set for registered artists. Demo artworks look the name up by artistId. */
+  artistName?: string;
   title: string;
   description: string;
   price: number;
@@ -32,7 +40,7 @@ export interface Artwork {
   year: number;
   imageUrl: string;
   featured: boolean;
-  status: "available" | "sold" | "reserved";
+  status: (typeof artworkStatuses)[number];
 }
 
 export interface AuctionDemo {
@@ -47,8 +55,7 @@ export interface AuctionDemo {
 
 export interface InquiryPayload {
   artworkId: string;
-  artworkTitle: string;
-  artistName: string;
+  artworkSlug: string;
   name: string;
   email: string;
   message: string;

@@ -10,7 +10,8 @@
     "about": "About",
     "manifesto": "Manifesto",
     "signIn": "Sign in",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "account": "My page"
   },
   "hero": {
     "badge": "Born in Latvia · Art for the world",
@@ -86,7 +87,7 @@
   },
   "artist": {
     "works": "Works",
-    "worksCount": "{count} works",
+    "worksCount": "{count, plural, one {# work} other {# works}}",
     "verified": "Verified artist",
     "location": "Based in"
   },
@@ -131,7 +132,11 @@
     "about": "Tell us about your work",
     "submit": "Submit application",
     "successTitle": "Application received!",
-    "successDesc": "We'll review your application and get back within 5 business days."
+    "successDesc": "We'll review your application and get back within 5 business days.",
+    "registerTitle": "Create your artist page",
+    "registerDesc": "Sign in with Google, add your story and upload your works. Listing is free during the pilot phase.",
+    "registerCta": "Register as an artist",
+    "noGoogle": "No Google account? Apply with this form"
   },
   "about": {
     "eyebrow": "Born in Latvia",
@@ -189,10 +194,89 @@
     "about": "About",
     "manifesto": "Manifesto",
     "rights": "All rights reserved.",
-    "mvpNote": "MVP preview - some features are simulated for demonstration."
+    "mvpNote": "MVP preview - some features are simulated for demonstration.",
+    "privacy": "Privacy policy",
+    "contact": "Contact",
+    "regNo": "Reg. No."
   },
   "common": {
     "learnMore": "Learn more",
-    "from": "from"
+    "from": "from",
+    "privacyNote": "How we handle your data: <link>Privacy policy</link>."
+  },
+  "auth": {
+    "title": "Artist sign in",
+    "subtitle": "Sign in or create your artist account. The same button does both.",
+    "google": "Continue with Google",
+    "redirecting": "Opening Google…",
+    "error": "Sign-in didn't work. Please try again.",
+    "approvalNote": "We review each new artist once. After that, you publish your works yourself.",
+    "sideTitle": "Your art deserves its own page",
+    "benefit1": "Your own artist page with your story",
+    "benefit2": "Upload photos of your works and set your prices",
+    "benefit3": "Receive messages from buyers in one place"
+  },
+  "account": {
+    "works": "My works",
+    "profile": "Profile",
+    "inquiries": "Inquiries",
+    "review": "Artist approval",
+    "signOut": "Sign out",
+    "viewPublic": "View public page",
+    "pendingTitle": "Your page is waiting for approval",
+    "pendingDesc": "Only you can see it for now. Complete your profile and add your works, so we can review it.",
+    "rejectedTitle": "Your page is not public",
+    "rejectedDesc": "Your page was not approved. You can still update your profile and works, then contact us.",
+    "addWork": "Add artwork",
+    "editWork": "Edit artwork",
+    "noWorksTitle": "Add your first artwork",
+    "noWorksDesc": "Upload a photo, set a price and tell buyers the story behind it.",
+    "hidden": "Hidden",
+    "photo": "Photo",
+    "photoHint": "JPG, PNG or WebP. Large photos are resized automatically.",
+    "choosePhoto": "Choose or drop a photo",
+    "replacePhoto": "Replace photo",
+    "uploading": "Uploading…",
+    "title": "Title",
+    "mediumPlaceholder": "Oil on canvas",
+    "price": "Price (EUR)",
+    "description": "Description",
+    "visible": "Show on Artlyo",
+    "visibleHint": "Turn this off to keep the artwork private.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this artwork? This can't be undone.",
+    "errorInvalid": "Please check the fields marked in red.",
+    "errorPhotoMissing": "Please add a photo of the artwork.",
+    "errorSave": "This didn't work. Please try again.",
+    "errorPhotoType": "This photo can't be opened. Please use JPG, PNG or WebP.",
+    "errorUpload": "The photo could not be uploaded. Please try again.",
+    "name": "Artist name",
+    "location": "City",
+    "country": "Country",
+    "bio": "About you",
+    "bioHint": "Tell visitors about your art, your technique and your inspiration.",
+    "website": "Website",
+    "avatar": "Your photo",
+    "cover": "Cover photo",
+    "noInquiriesTitle": "No inquiries yet",
+    "noInquiriesDesc": "When a buyer writes to you about an artwork, the message appears here.",
+    "reply": "Reply by email",
+    "reviewDesc": "Approve an artist once and their visible works appear on the site. Rejecting hides them again.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "statusPending": "Waiting",
+    "statusApproved": "Approved",
+    "statusRejected": "Rejected",
+    "coverHint": "Use a wide photo, for example of your studio or a detail of a painting. The top and bottom of square or tall pictures are cut off.",
+    "removePhoto": "Remove photo"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "The page could not be loaded. Please try again in a moment.",
+    "retry": "Try again"
   }
 }

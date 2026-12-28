@@ -2,12 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  getArtworkBySlug,
-  getArtworksByArtist,
-  artworks,
-} from "@/lib/data/artworks";
-import { getArtistById } from "@/lib/data/artists";
+import { artworks } from "@/lib/data/artworks";
+import { findArtworkPage } from "@/lib/data/catalog";
 import { InquiryForm } from "@/components/artwork/InquiryForm";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
 import { Badge } from "@/components/ui/Badge";
@@ -17,6 +13,8 @@ type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return artworks.map((a) => ({ slug: a.slug }));
 }
@@ -25,18 +23,14 @@ export default async function ArtworkPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const artwork = getArtworkBySlug(slug);
-  if (!artwork) notFound();
+  const page = await findArtworkPage(slug);
+  if (!page) notFound();
 
-  const artist = getArtistById(artwork.artistId);
-  if (!artist) notFound();
-
+  const { artwork, artist } = page;
   const t = await getTranslations("artwork");
   const tCat = await getTranslations("categories");
   const tInq = await getTranslations("inquiry");
-  const related = getArtworksByArtist(artwork.artistId).filter(
-    (a) => a.slug !== slug,
-  );
+  const related = page.works.filter((a) => a.slug !== slug);
 
   const statusLabel =
     artwork.status === "sold"
@@ -53,7 +47,7 @@ export default async function ArtworkPage({ params }: Props) {
             src={artwork.imageUrl}
             alt={artwork.title}
             fill
-            className="object-cover"
+            className="object-contain"
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
@@ -82,7 +76,7 @@ export default async function ArtworkPage({ params }: Props) {
           >
             {statusLabel}
           </Badge>
-          <p className="mt-6 leading-relaxed text-stone-600">
+          <p className="mt-6 whitespace-pre-line leading-relaxed text-stone-600">
             {artwork.description}
           </p>
 
@@ -91,10 +85,12 @@ export default async function ArtworkPage({ params }: Props) {
               <dt className="text-stone-500">{t("medium")}</dt>
               <dd className="font-medium text-stone-900">{artwork.medium}</dd>
             </div>
-            <div>
-              <dt className="text-stone-500">{t("dimensions")}</dt>
-              <dd className="font-medium text-stone-900">{artwork.dimensions}</dd>
-            </div>
+            {artwork.dimensions && (
+              <div>
+                <dt className="text-stone-500">{t("dimensions")}</dt>
+                <dd className="font-medium text-stone-900">{artwork.dimensions}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-stone-500">{t("year")}</dt>
               <dd className="font-medium text-stone-900">{artwork.year}</dd>

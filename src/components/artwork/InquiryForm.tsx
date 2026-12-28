@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Input, Label, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { PrivacyNote } from "@/components/layout/PrivacyNote";
 import { Link } from "@/i18n/navigation";
 import { CheckCircle } from "lucide-react";
 
@@ -41,8 +42,7 @@ export function InquiryForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           artworkId,
-          artworkTitle,
-          artistName,
+          artworkSlug,
           name,
           email,
           message,
@@ -111,6 +111,7 @@ export function InquiryForm({
       <Button type="submit" className="w-full" disabled={status === "loading"}>
         {status === "loading" ? t("sending") : t("submit")}
       </Button>
+      <PrivacyNote />
     </form>
   );
 }
