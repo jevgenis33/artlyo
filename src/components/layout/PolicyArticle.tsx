@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { COMPANY } from "@/lib/company";
 import type { PrivacyPolicy } from "@/content/privacy/types";
 
@@ -39,10 +40,22 @@ export function PolicyArticle({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <h1 className="font-serif text-4xl text-stone-900 sm:text-5xl">{policy.title}</h1>
-      <p className="mt-4 text-sm text-stone-500">
-        {policy.updated}: {date}
-      </p>
+      <div className="flex items-start gap-4 sm:gap-5">
+        <Image
+          src="/brand/docs-mark.png"
+          alt="Artlyo"
+          width={756}
+          height={749}
+          className="mt-1 h-14 w-14 shrink-0 sm:h-16 sm:w-16"
+          priority
+        />
+        <div>
+          <h1 className="font-serif text-4xl text-stone-900 sm:text-5xl">{policy.title}</h1>
+          <p className="mt-3 text-sm text-stone-500">
+            {policy.updated}: {date}
+          </p>
+        </div>
+      </div>
       <p className="mt-6 text-lg leading-relaxed text-stone-600">{policy.intro}</p>
 
       {policy.sections.map((section) => (
